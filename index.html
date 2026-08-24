@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <title>Batalla de Bots 3D</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="menu" class="screen">
+    <div class="panel">
+      <h1>Batalla de Bots 3D</h1>
+      <p>Versión corregida y más compatible.</p>
+
+      <label>Bots por equipo</label>
+      <select id="botCount">
+        <option value="10">10 vs 10</option>
+        <option value="20">20 vs 20</option>
+        <option value="30" selected>30 vs 30</option>
+      </select>
+
+      <label>Calidad</label>
+      <select id="quality">
+        <option value="low" selected>Baja</option>
+        <option value="medium">Media</option>
+      </select>
+
+      <button id="playBtn">Jugar</button>
+      <button id="arsenalBtn">Arsenal</button>
+
+      <div class="info">
+        Mapa: Colinas y bosque<br>
+        Arma: AK-47 3D con recarga animada<br>
+        Bots: Más rápidos y letales<br>
+        Vista: Primera persona
+      </div>
+    </div>
+  </div>
+
+  <div id="arsenal" class="screen hidden">
+    <div class="panel">
+      <h2>Arsenal</h2>
+      <p>Rifle básico · 30 balas.</p>
+      <button id="backBtn">Volver</button>
+    </div>
+  </div>
+
+  <div id="game" class="hidden">
+    <div id="renderHost"></div>
+
+    <div id="hud">
+      <span>AZUL <b id="blueScore">0</b></span>
+      <span id="status">Vida 100 · Munición 30</span>
+      <span>ROJO <b id="redScore">0</b></span>
+    </div>
+
+    <div id="crosshair">+</div>
+
+    <div id="help">
+      WASD: mover · Mouse: mirar · Clic: disparar · R: recargar · ESC: menú
+    </div>
+
+    <div id="mobileControls">
+      <div id="joystick" aria-label="Joystick de movimiento">
+        <div id="joystickKnob"></div>
+      </div>
+      <div class="actionButtons">
+  <button id="aimBtn">APUNTAR</button>
+  <button id="fireBtn">DISPARAR</button>
+</div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
